@@ -153,6 +153,55 @@ ML_codes/
 - Fixed positional embeddings (not learned)
 - Implementation using NumPy
 
+### Normalization Techniques
+
+**Layer_Normaliztion.py**
+- Layer normalization implementation from scratch
+- Mean and variance computation across features
+- Normalization with epsilon for numerical stability
+- Learnable scale (gamma) and shift (beta) parameters
+- Forward pass implementation
+- Used in transformer architectures
+
+**Batch_Normaliztion.py**
+- Batch normalization for mini-batch training
+- Training mode: normalize using batch statistics
+- Inference mode: normalize using running statistics
+- Momentum-based running mean and variance updates
+- Learnable affine transformation (gamma and beta)
+- Epsilon for numerical stability
+- Separate behavior for training and testing
+
+**RMS_Normalization.py**
+- Root Mean Square (RMS) normalization
+- Alternative to Layer Normalization without mean centering
+- Simpler computation than LayerNorm
+- Only uses scale parameter (gamma), no shift (beta)
+- Used in modern architectures like LLaMA
+- More computationally efficient
+
+### Training Diagnostics and Debugging
+
+**Training_Dignosis.py**
+- Comprehensive neural network training diagnostics
+- Activation statistics computation (mean, std, dead fraction)
+- Gradient statistics computation (mean, std, norm)
+- Layer-by-layer analysis for Linear layers
+- Problem detection: dead neurons, exploding gradients, vanishing gradients
+- Network health classification
+- Forward and backward pass monitoring
+- MSE loss-based gradient computation
+
+**Dead_RElu_Detector.py**
+- Dead ReLU neuron detection
+- Identifies neurons that output zero for all samples
+- Layer-by-layer dead neuron fraction computation
+- Automatic problem diagnosis
+- Fix suggestions based on dead neuron patterns
+- Recommendations: use Leaky ReLU, reinitialize weights, reduce learning rate
+- Detects increasing dead neurons with depth
+- Network health assessment
+
 ### Multi-Feature Implementations
 
 **multifeaturelinearreg.py**
@@ -222,11 +271,26 @@ ML_codes/
 - Loss functions (MSE, binary cross-entropy, categorical cross-entropy)
 - Neural network architectures
 
+### Normalization Techniques
+- Batch Normalization (training and inference modes)
+- Layer Normalization (for transformers)
+- RMS Normalization (efficient alternative)
+- Running statistics with momentum
+- Learnable parameters (gamma, beta)
+
 ### Transformer Components
 - Self-attention mechanism
 - Positional encoding
 - Tokenization (BPE)
 - Sequence modeling
+
+### Training Diagnostics
+- Dead neuron detection
+- Gradient monitoring (vanishing/exploding)
+- Activation statistics
+- Network health assessment
+- Automatic problem diagnosis
+- Fix suggestions and recommendations
 
 ## Requirements
 
@@ -239,6 +303,12 @@ tensorflow
 keras
 torch
 torchtyping
+typing (standard library)
+```
+
+Install dependencies:
+```bash
+pip install numpy pandas matplotlib scikit-learn tensorflow torch torchtyping
 ```
 
 ## Usage
@@ -261,7 +331,9 @@ For files requiring external datasets, ensure the data files are in the correct 
 3. Study neural networks with TensorFlow implementations
 4. Explore decision trees for non-linear decision boundaries
 5. Understand model evaluation and selection techniques
-6. Dive into transformer components for modern NLP architectures
+6. Learn normalization techniques (Batch, Layer, RMS)
+7. Master training diagnostics and debugging techniques
+8. Dive into transformer components for modern NLP architectures
 
 ## Implementation Details
 
